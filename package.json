@@ -1,0 +1,13 @@
+{
+  "name": "claudia-office-v2",
+  "version": "1.1.0",
+  "description": "Claudia's Virtual Office v1.1 - Isometric pixel world",
+  "scripts": {
+    "start": "npx serve .",
+    "build": "echo 'Static site - no build needed'",
+    "deploy": "vercel --prod"
+  },
+  "devDependencies": {
+    "serve": "^14.2.0"
+  }
+}

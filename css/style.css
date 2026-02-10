@@ -1,0 +1,739 @@
+/* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+:root {
+  --iso-x: 1;
+  --iso-y: 0.5;
+  --tile-size: 64px;
+  --blue-primary: #4a90d9;
+  --blue-dark: #1e3a5f;
+  --green-primary: #7cb342;
+  --green-dark: #2e4a1c;
+  --ground: #8B7355;
+  --ground-light: #A0826D;
+  --sky: #87CEEB;
+}
+
+body {
+  font-family: 'VT323', monospace;
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+  overflow: hidden;
+  height: 100vh;
+  color: white;
+}
+
+/* Loading Screen */
+#loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #1a1a2e;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  transition: opacity 0.5s;
+}
+
+#loading-screen.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-text {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 24px;
+  color: #FFD700;
+  margin-bottom: 20px;
+  animation: pulse 1.5s infinite;
+}
+
+.loading-bar {
+  width: 300px;
+  height: 20px;
+  border: 4px solid white;
+  background: #333;
+}
+
+.loading-progress {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #FFD700, #FFA500);
+  animation: loading 2s forwards;
+}
+
+@keyframes loading {
+  to { width: 100%; }
+}
+
+/* Game Container */
+#game-container {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* UI Overlay */
+#ui-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 100;
+}
+
+#ui-overlay > * {
+  pointer-events: auto;
+}
+
+#header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.8);
+  border-bottom: 4px solid #FFD700;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#header h1 {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 16px;
+  color: #FFD700;
+  text-shadow: 2px 2px 0 #000;
+}
+
+#clock {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 14px;
+  color: #00ff00;
+}
+
+#connection-status {
+  font-size: 18px;
+}
+
+/* Building Panel */
+#building-panel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.95);
+  border: 4px solid #FFD700;
+  border-radius: 8px;
+  width: 400px;
+  max-width: 90vw;
+  padding: 20px;
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+}
+
+#building-panel.hidden {
+  display: none;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #FFD700;
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+}
+
+.panel-header h2 {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 14px;
+  color: #FFD700;
+}
+
+#close-panel {
+  background: #ff4444;
+  border: none;
+  color: white;
+  width: 30px;
+  height: 30px;
+  font-size: 20px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+#close-panel:hover {
+  background: #ff6666;
+}
+
+.panel-content {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* Claudia Status */
+#claudia-status {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: rgba(0, 0, 0, 0.8);
+  border: 3px solid #FFD700;
+  border-radius: 50px;
+  padding: 10px 20px;
+}
+
+#claudia-avatar {
+  font-size: 32px;
+  animation: bounce 2s infinite;
+}
+
+#claudia-speech {
+  font-size: 20px;
+  max-width: 300px;
+}
+
+/* Isometric World */
+#isometric-world {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 800px;
+  height: 600px;
+  transform: translate(-50%, -50%) rotateX(55deg) rotateZ(-45deg);
+  transform-style: preserve-3d;
+}
+
+/* Ground Tiles */
+#ground-layer {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.ground-tile {
+  position: absolute;
+  width: var(--tile-size);
+  height: var(--tile-size);
+  background: var(--ground);
+  border: 1px solid var(--ground-light);
+}
+
+.ground-tile:hover {
+  background: var(--ground-light);
+}
+
+/* Path Tiles */
+.path-tile {
+  background: #C4A77D !important;
+  border: 1px solid #D4B78D;
+}
+
+/* Buildings */
+.building {
+  position: absolute;
+  cursor: pointer;
+  transition: transform 0.2s;
+  z-index: 10;
+}
+
+.building:hover {
+  transform: scale(1.05) translateY(-5px);
+}
+
+.building-sprite {
+  position: relative;
+  width: 120px;
+  height: 150px;
+}
+
+.building-base {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 60px;
+  background: linear-gradient(180deg, var(--blue-primary), var(--blue-dark));
+  border: 3px solid #fff;
+  border-radius: 4px;
+}
+
+.building-base.courthouse {
+  background: linear-gradient(180deg, var(--green-primary), var(--green-dark));
+}
+
+.building-mid {
+  position: absolute;
+  bottom: 60px;
+  left: 10px;
+  width: 100px;
+  height: 50px;
+  background: linear-gradient(180deg, var(--blue-primary), var(--blue-dark));
+  border: 3px solid #fff;
+  border-radius: 4px;
+}
+
+.building-mid.courthouse {
+  background: linear-gradient(180deg, var(--green-primary), var(--green-dark));
+}
+
+.building-top {
+  position: absolute;
+  bottom: 110px;
+  left: 20px;
+  width: 80px;
+  height: 40px;
+  background: linear-gradient(180deg, var(--blue-primary), var(--blue-dark));
+  border: 3px solid #fff;
+  border-radius: 4px;
+}
+
+.building-top.courthouse {
+  background: linear-gradient(180deg, var(--green-primary), var(--green-dark));
+  height: 30px;
+}
+
+.columns {
+  position: absolute;
+  bottom: 60px;
+  left: 15px;
+  width: 90px;
+  height: 50px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+}
+
+.columns::before,
+.columns::after {
+  content: '';
+  width: 12px;
+  height: 40px;
+  background: linear-gradient(180deg, #fff, #ddd);
+  border: 2px solid #999;
+  border-radius: 2px;
+}
+
+.building-sign {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #FFD700;
+  color: #000;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 10px;
+  padding: 5px 10px;
+  border: 2px solid #000;
+  border-radius: 4px;
+  z-index: 20;
+}
+
+.lightning-bolt {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 24px;
+  animation: flash 2s infinite;
+}
+
+@keyframes flash {
+  0%, 90%, 100% { opacity: 1; }
+  95% { opacity: 0.3; }
+}
+
+.building-label {
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Press Start 2P', cursive;
+  font-size: 10px;
+  color: #FFD700;
+  text-align: center;
+  text-shadow: 2px 2px 0 #000;
+  white-space: nowrap;
+}
+
+/* Building Positions */
+#stormbreaker-building {
+  top: 150px;
+  left: 100px;
+}
+
+#textevidence-building {
+  top: 150px;
+  right: 100px;
+}
+
+/* Claudia Character */
+#claudia {
+  position: absolute;
+  top: 300px;
+  left: 350px;
+  width: 48px;
+  height: 80px;
+  z-index: 20;
+  transition: all 0.5s ease-in-out;
+}
+
+.character-sprite {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Crown */
+.crown {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  z-index: 5;
+}
+
+.crown-point {
+  width: 8px;
+  height: 12px;
+  background: linear-gradient(180deg, #FFD700, #FFA500);
+  border: 1px solid #B8860B;
+  margin: 0 1px;
+}
+
+.crown-point.tall {
+  height: 16px;
+}
+
+/* Hair */
+.hair-back {
+  position: absolute;
+  top: 0;
+  left: -4px;
+  width: 56px;
+  height: 35px;
+  background: #8B4513;
+  border-radius: 50% 50% 40% 40%;
+}
+
+.hair-front {
+  position: absolute;
+  top: 5px;
+  left: 2px;
+  width: 44px;
+  height: 25px;
+  background: #A0522D;
+  border-radius: 50%;
+}
+
+/* Face */
+.face {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36px;
+  height: 30px;
+  background: #FDBCB4;
+  border-radius: 50%;
+  z-index: 3;
+}
+
+.eyes {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.eye {
+  width: 8px;
+  height: 10px;
+  background: white;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+}
+
+.pupil {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 4px;
+  height: 6px;
+  background: #333;
+  border-radius: 50%;
+  animation: blink 4s infinite;
+}
+
+@keyframes blink {
+  0%, 96%, 100% { transform: scaleY(1); }
+  98% { transform: scaleY(0.1); }
+}
+
+.mouth {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 6px;
+  background: #FF6B6B;
+  border-radius: 0 0 50% 50%;
+}
+
+.blush {
+  position: absolute;
+  top: 15px;
+  left: 2px;
+  width: 6px;
+  height: 4px;
+  background: rgba(255, 107, 107, 0.3);
+  border-radius: 50%;
+  box-shadow: 26px 0 0 rgba(255, 107, 107, 0.3);
+}
+
+/* Body */
+.body {
+  position: absolute;
+  top: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 35px;
+  z-index: 2;
+}
+
+.dress {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #4169E1, #1E90FF);
+  clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+  border-radius: 5px;
+}
+
+.sash {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  display: flex;
+}
+
+.sash-green {
+  flex: 1;
+  background: #228B22;
+}
+
+.sash-white {
+  flex: 1;
+  background: #fff;
+  border-left: 1px solid #999;
+  border-right: 1px solid #999;
+}
+
+.sash-red {
+  flex: 1;
+  background: #DC143C;
+}
+
+/* Arms */
+.arm {
+  position: absolute;
+  top: 38px;
+  width: 8px;
+  height: 20px;
+  background: #FDBCB4;
+  border-radius: 4px;
+  z-index: 1;
+}
+
+.arm.left {
+  left: 6px;
+  transform-origin: top center;
+}
+
+.arm.right {
+  right: 6px;
+  transform-origin: top center;
+}
+
+/* Animation States */
+#claudia.walking .arm.left {
+  animation: swing-left 0.5s infinite alternate;
+}
+
+#claudia.walking .arm.right {
+  animation: swing-right 0.5s infinite alternate;
+}
+
+#claudia.typing .arm.left {
+  animation: type-left 0.3s infinite;
+}
+
+#claudia.typing .arm.right {
+  animation: type-right 0.3s infinite;
+}
+
+#claudia.celebrating {
+  animation: celebrate 0.5s infinite;
+}
+
+#claudia.celebrating .arm.left,
+#claudia.celebrating .arm.right {
+  animation: celebrate-arms 0.5s infinite;
+}
+
+@keyframes swing-left {
+  from { transform: rotate(-20deg); }
+  to { transform: rotate(20deg); }
+}
+
+@keyframes swing-right {
+  from { transform: rotate(20deg); }
+  to { transform: rotate(-20deg); }
+}
+
+@keyframes type-left {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  50% { transform: rotate(-10deg) translateY(-3px); }
+}
+
+@keyframes type-right {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  50% { transform: rotate(10deg) translateY(-3px); }
+}
+
+@keyframes celebrate {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-20px) scale(1.1); }
+}
+
+@keyframes celebrate-arms {
+  0%, 100% { transform: rotate(-45deg); }
+  50% { transform: rotate(-60deg); }
+}
+
+/* Shadow */
+.shadow {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 10px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 50%;
+}
+
+/* Props */
+.prop {
+  position: absolute;
+  z-index: 5;
+}
+
+.tree {
+  width: 40px;
+  height: 60px;
+  background: linear-gradient(180deg, #228B22, #006400);
+  border-radius: 50% 50% 45% 45%;
+  border: 2px solid #004d00;
+}
+
+.tree::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 20px;
+  background: #8B4513;
+}
+
+#tree-1 { top: 50px; left: 250px; }
+#tree-2 { top: 400px; left: 600px; }
+
+.bench {
+  width: 50px;
+  height: 20px;
+  background: #8B4513;
+  border: 2px solid #654321;
+  border-radius: 4px;
+}
+
+.bench::before {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 5px;
+  width: 8px;
+  height: 15px;
+  background: #654321;
+  box-shadow: 32px 0 0 #654321;
+}
+
+#bench { top: 350px; left: 200px; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  #isometric-world {
+    transform: translate(-50%, -50%) rotateX(55deg) rotateZ(-45deg) scale(0.6);
+  }
+  
+  #header h1 {
+    font-size: 10px;
+  }
+  
+  #clock {
+    font-size: 10px;
+  }
+  
+  #building-panel {
+    width: 90vw;
+  }
+  
+  #claudia-status {
+    bottom: 10px;
+    left: 10px;
+    padding: 8px 12px;
+  }
+  
+  #claudia-speech {
+    font-size: 14px;
+    max-width: 200px;
+  }
+}
+
+/* Utility Classes */
+.hidden {
+  display: none !important;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}

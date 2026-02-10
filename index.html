@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claudia's Virtual Office v1.1</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="loading-screen">
+    <div class="loading-text">Loading Office...</div>
+    <div class="loading-bar">
+      <div class="loading-progress"></div>
+    </div>
+  </div>
+
+  <div id="game-container">
+    <!-- UI Overlay -->
+    <div id="ui-overlay">
+      <div id="header">
+        <h1>🏰 CLAUDIA'S VIRTUAL OFFICE</h1>
+        <div id="clock"></div>
+        <div id="connection-status">🟡 Connecting...</div>
+      </div>
+
+      <div id="building-panel" class="hidden">
+        <div class="panel-header">
+          <h2 id="panel-title">Building Name</h2>
+          <button id="close-panel">×</button>
+        </div>
+        <div class="panel-content">
+          <div id="panel-stats"></div>
+          <div id="panel-tasks"></div>
+        </div>
+      </div>
+
+      <div id="claudia-status">
+        <div id="claudia-avatar">👑</div>
+        <div id="claudia-speech">Click a building to see details!</div>
+      </div>
+    </div>
+
+    <!-- Isometric World -->
+    <div id="isometric-world">
+      <!-- Ground tiles -->
+      <div id="ground-layer"></div>
+      
+      <!-- Buildings -->
+      <div id="stormbreaker-building" class="building" data-room="stormbreaker">
+        <div class="building-sprite">
+          <div class="building-base"></div>
+          <div class="building-mid"></div>
+          <div class="building-top"></div>
+          <div class="building-sign">SB</div>
+          <div class="lightning-bolt">⚡</div>
+        </div>
+        <div class="building-label">Stormbreaker</div>
+      </div>
+
+      <div id="textevidence-building" class="building" data-room="textevidence">
+        <div class="building-sprite">
+          <div class="building-base courthouse"></div>
+          <div class="building-mid courthouse"></div>
+          <div class="building-top courthouse"></div>
+          <div class="columns"></div>
+          <div class="building-sign">TE</div>
+        </div>
+        <div class="building-label">TextEvidence</div>
+      </div>
+
+      <!-- Path tiles -->
+      <div id="path-layer"></div>
+
+      <!-- Claudia Character -->
+      <div id="claudia" class="character idle">
+        <div class="character-sprite">
+          <!-- Crown -->
+          <div class="crown">
+            <div class="crown-point"></div>
+            <div class="crown-point tall"></div>
+            <div class="crown-point"></div>
+          </div>
+          <!-- Hair -->
+          <div class="hair-back"></div>
+          <div class="hair-front"></div>
+          <!-- Face -->
+          <div class="face">
+            <div class="eyes">
+              <div class="eye"><div class="pupil"></div></div>
+              <div class="eye"><div class="pupil"></div></div>
+            </div>
+            <div class="mouth"></div>
+            <div class="blush"></div>
+          </div>
+          <!-- Body -->
+          <div class="body">
+            <div class="dress">
+              <div class="sash">
+                <div class="sash-green"></div>
+                <div class="sash-white"></div>
+                <div class="sash-red"></div>
+              </div>
+            </div>
+          </div>
+          <!-- Arms -->
+          <div class="arm left"></div>
+          <div class="arm right"></div>
+        </div>
+        <!-- Shadow -->
+        <div class="shadow"></div>
+      </div>
+
+      <!-- Props -->
+      <div id="tree-1" class="prop tree"></div>
+      <div id="tree-2" class="prop tree"></div>
+      <div id="bench" class="prop bench"></div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
